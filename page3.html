@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - FoodHub</title>
+    <meta name="description" content="View your FoodHub order history, track active deliveries, and reorder your favorites.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="logo">🍕 FoodHub</div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="page2.html" class="nav-link">Menu</a>
+            <a href="page3.html" class="nav-link active">Orders</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Your Order History</h1>
+        <p>View and track all your orders in one place</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="container">
+    
+    <!-- Track Order Section -->
+    <section class="order-section">
+        <h2>Track Your Order</h2>
+        <div class="order-form">
+            <input type="text" id="orderInput" placeholder="Enter your Order ID (e.g., 1000)..." class="input-field">
+            <button class="btn-secondary" onclick="trackOrder()">Track Order</button>
+        </div>
+        <div id="trackResult" style="display:none; margin-top:20px; padding:20px; background:#f0f0f0; border-radius:10px;">
+            <p id="trackMessage"></p>
+        </div>
+    </section>
+
+    <!-- Active Orders Section -->
+    <section class="orders-history">
+        <h2>Your Active Orders</h2>
+        <div id="activeOrdersList" class="orders-list">
+            <p style="text-align:center; color:#999; padding:20px;">No active orders. <a href="page2.html" style="color:#FF6B35;">Start ordering now!</a></p>
+        </div>
+    </section>
+
+    <!-- Order History Section -->
+    <section class="orders-history">
+        <h2>Order History</h2>
+        <div id="orderHistoryList" class="orders-list">
+            <p style="text-align:center; color:#999; padding:20px;">Loading your orders...</p>
+        </div>
+    </section>
+
+    <!-- Order Stats -->
+    <section class="order-stats">
+        <h2>Your FoodHub Stats</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <p>Total Orders</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$156.50</div>
+                <p>Total Spent</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.8★</div>
+                <p>Avg Rating</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">28 min</div>
+                <p>Avg Delivery</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Chatbot -->
+<div id="chatbox" class="chatbot">
+    <div class="chatbot-header">
+        <span>💬 Support</span>
+        <div class="chatbot-controls">
+            <button class="chatbot-btn" onclick="minimizeChatbot()" title="Minimize">−</button>
+            <button class="chatbot-btn" onclick="closeChatbot()" title="Close">✕</button>
+        </div>
+    </div>
+    <div id="messages" class="chatbot-messages"></div>
+    <div class="chatbot-input">
+        <input type="text" id="input" placeholder="Ask something..." class="chatbot-field">
+        <button onclick="sendMessage()" class="btn-send">Send</button>
+    </div>
+</div>
+
+<!-- Chatbot Toggle Button (hidden by default) -->
+<button id="chatbotToggle" class="chatbot-toggle" onclick="openChatbot()" title="Open Chat">💬</button>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="logo">🍕 FoodHub</div>
+            <p>Delicious food delivered to your door in 30 minutes. Fresh ingredients, fast delivery, and a menu you'll love.</p>
+            <div class="footer-social">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="YouTube">▶️</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="page2.html">Menu</a></li>
+                <li><a href="page3.html">Orders</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Partners</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Get in Touch</h4>
+            <ul>
+                <li>📍 123 Main St, Downtown</li>
+                <li>☎️ 1-800-FOOD-HUB</li>
+                <li>📧 support@foodhub.com</li>
+                <li>🕒 Daily 10am – 11pm</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 FoodHub. All rights reserved. · Fast Delivery · Quality Food</p>
+    </div>
+</footer>
+
+<script src="chatbot.js"></script>
+<script>
+function minimizeChatbot() {
+    let chatbox = document.getElementById("chatbox");
+    chatbox.classList.add("minimized");
+    document.getElementById("chatbotToggle").classList.add("show");
+}
+
+function closeChatbot() {
+    minimizeChatbot();
+}
+
+function openChatbot() {
+    let chatbox = document.getElementById("chatbox");
+    chatbox.classList.remove("minimized");
+    document.getElementById("chatbotToggle").classList.remove("show");
+    document.getElementById("input").focus();
+}
+
+// Load orders when page loads
+document.addEventListener("DOMContentLoaded", function() {
+    loadOrders();
+});
+
+function loadOrders() {
+    // apiOrders tries the server, then falls back to local history
+    apiOrders()
+        .then(orders => {
+            let activeOrdersList = document.getElementById("activeOrdersList");
+            let orderHistoryList = document.getElementById("orderHistoryList");
+            
+            if (orders.length === 0) {
+                activeOrdersList.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">No active orders. <a href="page2.html" style="color:#FF6B35;">Start ordering now!</a></p>';
+                orderHistoryList.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">No order history yet.</p>';
+                return;
+            }
+            
+            // Separate active and delivered orders
+            let activeOrders = orders.filter(o => o.status === "confirmed");
+            let deliveredOrders = orders.filter(o => o.status !== "confirmed");
+            
+            // Display active orders
+            if (activeOrders.length > 0) {
+                activeOrdersList.innerHTML = activeOrders.map(order => `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <h3>Order #${order.id}</h3>
+                            <span class="status-badge" style="background:#fff3cd; color:#856404;">🚚 On the Way</span>
+                        </div>
+                        <p class="order-date">Ordered: Just now</p>
+                        <div class="order-items">
+                            <span class="item">✓ ${order.item}</span>
+                        </div>
+                        <div class="order-footer">
+                            <p class="total">Total: $${order.price.toFixed(2)}</p>
+                            <p style="font-size:12px; color:#666;">Delivery in 25-30 minutes</p>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                activeOrdersList.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">No active orders. <a href="page2.html" style="color:#FF6B35;">Start ordering now!</a></p>';
+            }
+            
+            // Display order history
+            if (deliveredOrders.length > 0) {
+                orderHistoryList.innerHTML = deliveredOrders.slice(-10).reverse().map(order => `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <h3>Order #${order.id}</h3>
+                            <span class="status-badge status-delivered">✅ Completed</span>
+                        </div>
+                        <p class="order-date">Ordered: ${new Date(order.timestamp).toLocaleString()}</p>
+                        <div class="order-items">
+                            <span class="item">✓ ${order.item}</span>
+                        </div>
+                        <div class="order-footer">
+                            <p class="total">Total: $${order.price.toFixed(2)}</p>
+                            <button class="btn-reorder" onclick="reorderItem('${order.item}')">Reorder</button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                orderHistoryList.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">No order history yet.</p>';
+            }
+        })
+        .catch(error => {
+            console.error("Error loading orders:", error);
+            document.getElementById("orderHistoryList").innerHTML = '<p style="color:red;">Error loading orders</p>';
+        });
+}
+
+function trackOrder() {
+    let orderInput = document.getElementById("orderInput").value.trim();
+    let trackResult = document.getElementById("trackResult");
+    let trackMessage = document.getElementById("trackMessage");
+    
+    if (!orderInput) {
+        trackMessage.textContent = "❌ Please enter an Order ID";
+        trackResult.style.display = "block";
+        return;
+    }
+    
+    // apiOrders tries the server, then falls back to local history
+    apiOrders()
+        .then(orders => {
+            let order = orders.find(o => o.id == orderInput);
+            
+            if (order) {
+                trackMessage.innerHTML = `
+                    <strong>✅ Order #${order.id} Found!</strong><br>
+                    Item: ${order.item}<br>
+                    Price: $${order.price.toFixed(2)}<br>
+                    Status: ${order.status === 'confirmed' ? '🚚 On the Way - Arriving in 25-30 minutes' : '✅ Completed'}<br>
+                    Ordered: ${new Date(order.timestamp).toLocaleString()}
+                `;
+            } else {
+                trackMessage.textContent = "❌ Order #" + orderInput + " not found. Please check your Order ID.";
+            }
+            trackResult.style.display = "block";
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            trackMessage.textContent = "❌ Error tracking order. Please try again.";
+            trackResult.style.display = "block";
+        });
+}
+
+function reorderItem(itemName) {
+    // Send reorder through chatbot
+    openChatbot();
+    let input = document.getElementById("input");
+    input.value = "Order " + itemName;
+    sendMessage();
+    
+    // Reload orders after a moment
+    setTimeout(loadOrders, 1000);
+    
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Reload orders every 10 seconds to show updates
+setInterval(loadOrders, 10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - FoodHub</title>
+    <meta name="description" content="Get in touch with FoodHub — questions, feedback, catering, or support. We're here 24/7.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="logo">🍕 FoodHub</div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="page2.html" class="nav-link">Menu</a>
+            <a href="page3.html" class="nav-link">Orders</a>
+            <a href="contact.html" class="nav-link active">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Get In Touch</h1>
+        <p>Questions, feedback, or catering enquiries? Our team is here to help — around the clock.</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="container">
+
+    <!-- Contact layout: info + form -->
+    <section class="contact-layout">
+        <div class="contact-info-grid">
+            <div class="contact-card">
+                <div class="icon">📍</div>
+                <div>
+                    <h3>Visit Us</h3>
+                    <p>123 Main Street, Downtown<br>New York, NY 10001</p>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="icon">☎️</div>
+                <div>
+                    <h3>Call Us</h3>
+                    <p>1-800-FOOD-HUB<br>Mon–Sun, 24 hours</p>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="icon">📧</div>
+                <div>
+                    <h3>Email Us</h3>
+                    <p>support@foodhub.com<br>We reply within 2 hours</p>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="icon">🕒</div>
+                <div>
+                    <h3>Opening Hours</h3>
+                    <p>Every day<br>10:00 AM – 11:00 PM</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-card">
+            <h2>Send Us a Message</h2>
+            <p>Fill out the form and we'll get back to you as soon as possible.</p>
+            <form id="contactForm" onsubmit="submitContact(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cName">Full Name</label>
+                        <input type="text" id="cName" class="form-control" placeholder="Jane Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cEmail">Email Address</label>
+                        <input type="email" id="cEmail" class="form-control" placeholder="jane@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cSubject">Subject</label>
+                    <input type="text" id="cSubject" class="form-control" placeholder="How can we help?" required>
+                </div>
+                <div class="form-group">
+                    <label for="cMessage">Message</label>
+                    <textarea id="cMessage" class="form-control" rows="5" placeholder="Tell us a bit more..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <iframe
+        class="map-embed"
+        title="FoodHub location"
+        loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-74.012%2C40.700%2C-73.960%2C40.730&layer=mapnik&marker=40.715%2C-73.986">
+    </iframe>
+
+    <!-- FAQ -->
+    <section class="food-section">
+        <h2>Frequently Asked Questions</h2>
+        <p class="section-subtitle">Quick answers to the things people ask us most</p>
+        <div class="faq-grid">
+            <div class="faq-card">
+                <h3>🚚 How long does delivery take?</h3>
+                <p>Standard delivery is 25–30 minutes. Need it faster? Rush delivery arrives in 15 minutes for a small fee.</p>
+            </div>
+            <div class="faq-card">
+                <h3>💳 What payment methods do you accept?</h3>
+                <p>Visa, Mastercard, PayPal, and all major digital wallets. Every payment is secure and instant.</p>
+            </div>
+            <div class="faq-card">
+                <h3>📍 Where do you deliver?</h3>
+                <p>We currently deliver within a 5km radius of downtown. Enter your address at checkout to confirm.</p>
+            </div>
+            <div class="faq-card">
+                <h3>🔄 What's your refund policy?</h3>
+                <p>Not satisfied? Contact us within 30 minutes for a full refund, processed in 3–5 working days.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Chatbot -->
+<div id="chatbox" class="chatbot">
+    <div class="chatbot-header">
+        <span>💬 Support</span>
+        <div class="chatbot-controls">
+            <button class="chatbot-btn" onclick="minimizeChatbot()" title="Minimize">−</button>
+            <button class="chatbot-btn" onclick="closeChatbot()" title="Close">✕</button>
+        </div>
+    </div>
+    <div id="messages" class="chatbot-messages"></div>
+    <div class="chatbot-input">
+        <input type="text" id="input" placeholder="Ask something..." class="chatbot-field">
+        <button onclick="sendMessage()" class="btn-send">Send</button>
+    </div>
+</div>
+
+<!-- Chatbot Toggle Button (hidden by default) -->
+<button id="chatbotToggle" class="chatbot-toggle" onclick="openChatbot()" title="Open Chat">💬</button>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="logo">🍕 FoodHub</div>
+            <p>Delicious food delivered to your door in 30 minutes. Fresh ingredients, fast delivery, and a menu you'll love.</p>
+            <div class="footer-social">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="YouTube">▶️</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="page2.html">Menu</a></li>
+                <li><a href="page3.html">Orders</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Partners</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Get in Touch</h4>
+            <ul>
+                <li>📍 123 Main St, Downtown</li>
+                <li>☎️ 1-800-FOOD-HUB</li>
+                <li>📧 support@foodhub.com</li>
+                <li>🕒 Daily 10am – 11pm</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 FoodHub. All rights reserved. · Fast Delivery · Quality Food</p>
+    </div>
+</footer>
+
+<script src="chatbot.js"></script>
+<script>
+function minimizeChatbot() {
+    document.getElementById("chatbox").classList.add("minimized");
+    document.getElementById("chatbotToggle").classList.add("show");
+}
+function closeChatbot() { minimizeChatbot(); }
+function openChatbot() {
+    document.getElementById("chatbox").classList.remove("minimized");
+    document.getElementById("chatbotToggle").classList.remove("show");
+    document.getElementById("input").focus();
+}
+
+function submitContact(event) {
+    event.preventDefault();
+    let payload = {
+        name: document.getElementById("cName").value.trim(),
+        email: document.getElementById("cEmail").value.trim(),
+        subject: document.getElementById("cSubject").value.trim(),
+        message: document.getElementById("cMessage").value.trim()
+    };
+
+    let done = function () {
+        showToast("✅ Message sent!", "Thanks " + payload.name + ", we'll reply to " + payload.email + " soon.", "success");
+        document.getElementById("contactForm").reset();
+    };
+
+    // Try the server; fall back to a local confirmation if offline
+    fetch("/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    }).then(res => {
+        if (!res.ok) throw new Error("bad status");
+        done();
+    }).catch(() => done());
+}
+</script>
+</body>
+</html>

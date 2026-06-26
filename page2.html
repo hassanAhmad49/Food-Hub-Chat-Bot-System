@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - FoodHub</title>
+    <meta name="description" content="Browse the full FoodHub menu — pizzas, burgers, noodles, tacos, salads, desserts and more.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="logo">🍕 FoodHub</div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="page2.html" class="nav-link active">Menu</a>
+            <a href="page3.html" class="nav-link">Orders</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Our Complete Menu</h1>
+        <p>Delicious food items ready to order - Choose from our wide variety</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="container">
+    
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <h2>Browse by Category</h2>
+        <div class="category-buttons">
+            <button class="btn-category active" onclick="filterMenu('all')">All Items</button>
+            <button class="btn-category" onclick="filterMenu('pizza')">🍕 Pizza</button>
+            <button class="btn-category" onclick="filterMenu('burger')">🍔 Burgers</button>
+            <button class="btn-category" onclick="filterMenu('noodle')">🍜 Noodles</button>
+            <button class="btn-category" onclick="filterMenu('taco')">🌮 Tacos</button>
+            <button class="btn-category" onclick="filterMenu('salad')">🥗 Salads</button>
+            <button class="btn-category" onclick="filterMenu('drink')">🥤 Drinks</button>
+            <button class="btn-category" onclick="filterMenu('dessert')">🍰 Desserts</button>
+            <button class="btn-category" onclick="filterMenu('side')">🍟 Sides</button>
+        </div>
+    </section>
+
+    <!-- Menu Grid -->
+    <section class="menu-grid-section">
+        <h2>All Menu Items</h2>
+        <p class="section-subtitle">Fresh, made-to-order, and delivered fast</p>
+        <div class="menu-grid" id="menuGrid">
+            <!-- PIZZAS -->
+            <div class="menu-item" data-category="pizza">
+                <div class="item-image">🍕</div>
+                <h3>Pizza Margherita</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (245 reviews)</p>
+                <p class="description">Fresh mozzarella, basil, and tomato sauce on crispy dough</p>
+                <p class="price">$12.99</p>
+                <button class="btn-add" onclick="quickOrder('Pizza Margherita', 12.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="pizza">
+                <div class="item-image">🍕</div>
+                <h3>Pepperoni Pizza</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (312 reviews)</p>
+                <p class="description">Classic pepperoni with cheese and tomato sauce</p>
+                <p class="price">$13.99</p>
+                <button class="btn-add" onclick="quickOrder('Pepperoni Pizza', 13.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="pizza">
+                <div class="item-image">🍕</div>
+                <h3>Veggie Pizza</h3>
+                <p class="rating">⭐⭐⭐⭐ (187 reviews)</p>
+                <p class="description">Mixed vegetables with mozzarella and herbs</p>
+                <p class="price">$11.99</p>
+                <button class="btn-add" onclick="quickOrder('Veggie Pizza', 11.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="pizza">
+                <div class="item-image">🍕</div>
+                <h3>BBQ Chicken Pizza</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (267 reviews)</p>
+                <p class="description">Grilled chicken with BBQ sauce and cheese</p>
+                <p class="price">$14.99</p>
+                <button class="btn-add" onclick="quickOrder('BBQ Chicken Pizza', 14.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="pizza">
+                <div class="item-image">🍕</div>
+                <h3>Meat Lovers Pizza</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (298 reviews)</p>
+                <p class="description">Pepperoni, sausage, bacon, and ham</p>
+                <p class="price">$15.99</p>
+                <button class="btn-add" onclick="quickOrder('Meat Lovers Pizza', 15.99)">Order Now</button>
+            </div>
+
+            <!-- BURGERS -->
+            <div class="menu-item" data-category="burger">
+                <div class="item-image">🍔</div>
+                <h3>Deluxe Burger</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (189 reviews)</p>
+                <p class="description">Double patty with cheese, bacon, lettuce, and special sauce</p>
+                <p class="price">$10.99</p>
+                <button class="btn-add" onclick="quickOrder('Deluxe Burger', 10.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="burger">
+                <div class="item-image">🍔</div>
+                <h3>Classic Cheeseburger</h3>
+                <p class="rating">⭐⭐⭐⭐ (156 reviews)</p>
+                <p class="description">Single patty with melted cheese and pickles</p>
+                <p class="price">$8.99</p>
+                <button class="btn-add" onclick="quickOrder('Classic Cheeseburger', 8.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="burger">
+                <div class="item-image">🍔</div>
+                <h3>Mushroom Burger</h3>
+                <p class="rating">⭐⭐⭐⭐ (143 reviews)</p>
+                <p class="description">Grilled mushrooms, Swiss cheese, and special sauce</p>
+                <p class="price">$11.99</p>
+                <button class="btn-add" onclick="quickOrder('Mushroom Burger', 11.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="burger">
+                <div class="item-image">🍔</div>
+                <h3>Spicy Jalapeño Burger</h3>
+                <p class="rating">⭐⭐⭐⭐ (201 reviews)</p>
+                <p class="description">Jalapeños, pepper jack cheese, and spicy mayo</p>
+                <p class="price">$10.99</p>
+                <button class="btn-add" onclick="quickOrder('Spicy Jalapeño Burger', 10.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="burger">
+                <div class="item-image">🍔</div>
+                <h3>Triple Burger</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (234 reviews)</p>
+                <p class="description">Three patties with triple cheese and bacon</p>
+                <p class="price">$14.99</p>
+                <button class="btn-add" onclick="quickOrder('Triple Burger', 14.99)">Order Now</button>
+            </div>
+
+            <!-- NOODLES -->
+            <div class="menu-item" data-category="noodle">
+                <div class="item-image">🍜</div>
+                <h3>Noodle Bowl</h3>
+                <p class="rating">⭐⭐⭐⭐ (156 reviews)</p>
+                <p class="description">Asian-style noodles with vegetables and choice of protein</p>
+                <p class="price">$9.99</p>
+                <button class="btn-add" onclick="quickOrder('Noodle Bowl', 9.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="noodle">
+                <div class="item-image">🍜</div>
+                <h3>Spicy Ramen</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (267 reviews)</p>
+                <p class="description">Spicy broth with ramen noodles and toppings</p>
+                <p class="price">$10.99</p>
+                <button class="btn-add" onclick="quickOrder('Spicy Ramen', 10.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="noodle">
+                <div class="item-image">🍜</div>
+                <h3>Pad Thai</h3>
+                <p class="rating">⭐⭐⭐⭐ (198 reviews)</p>
+                <p class="description">Thai-style stir-fried noodles with peanut sauce</p>
+                <p class="price">$10.49</p>
+                <button class="btn-add" onclick="quickOrder('Pad Thai', 10.49)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="noodle">
+                <div class="item-image">🍜</div>
+                <h3>Lo Mein</h3>
+                <p class="rating">⭐⭐⭐⭐ (145 reviews)</p>
+                <p class="description">Chinese-style noodles with vegetables and protein</p>
+                <p class="price">$9.49</p>
+                <button class="btn-add" onclick="quickOrder('Lo Mein', 9.49)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="noodle">
+                <div class="item-image">🍜</div>
+                <h3>Soba Noodles</h3>
+                <p class="rating">⭐⭐⭐⭐ (112 reviews)</p>
+                <p class="description">Japanese buckwheat noodles with tempura</p>
+                <p class="price">$11.99</p>
+                <button class="btn-add" onclick="quickOrder('Soba Noodles', 11.99)">Order Now</button>
+            </div>
+
+            <!-- TACOS -->
+            <div class="menu-item" data-category="taco">
+                <div class="item-image">🌮</div>
+                <h3>Taco Combo</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (203 reviews)</p>
+                <p class="description">Three soft tacos with your choice of filling and toppings</p>
+                <p class="price">$11.99</p>
+                <button class="btn-add" onclick="quickOrder('Taco Combo', 11.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="taco">
+                <div class="item-image">🌮</div>
+                <h3>Beef Tacos</h3>
+                <p class="rating">⭐⭐⭐⭐ (178 reviews)</p>
+                <p class="description">Ground beef with cheese, lettuce, and salsa</p>
+                <p class="price">$10.99</p>
+                <button class="btn-add" onclick="quickOrder('Beef Tacos', 10.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="taco">
+                <div class="item-image">🌮</div>
+                <h3>Chicken Tacos</h3>
+                <p class="rating">⭐⭐⭐⭐ (215 reviews)</p>
+                <p class="description">Grilled chicken with avocado and lime</p>
+                <p class="price">$11.49</p>
+                <button class="btn-add" onclick="quickOrder('Chicken Tacos', 11.49)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="taco">
+                <div class="item-image">🌮</div>
+                <h3>Fish Tacos</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (256 reviews)</p>
+                <p class="description">Crispy fish with cabbage slaw and tartar sauce</p>
+                <p class="price">$12.99</p>
+                <button class="btn-add" onclick="quickOrder('Fish Tacos', 12.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="taco">
+                <div class="item-image">🌮</div>
+                <h3>Veggie Tacos</h3>
+                <p class="rating">⭐⭐⭐⭐ (134 reviews)</p>
+                <p class="description">Grilled vegetables with beans and queso</p>
+                <p class="price">$9.99</p>
+                <button class="btn-add" onclick="quickOrder('Veggie Tacos', 9.99)">Order Now</button>
+            </div>
+
+            <!-- SALADS -->
+            <div class="menu-item" data-category="salad">
+                <div class="item-image">🥗</div>
+                <h3>Fresh Garden Salad</h3>
+                <p class="rating">⭐⭐⭐⭐ (98 reviews)</p>
+                <p class="description">Mixed greens with fresh vegetables and vinaigrette dressing</p>
+                <p class="price">$8.99</p>
+                <button class="btn-add" onclick="quickOrder('Garden Salad', 8.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="salad">
+                <div class="item-image">🥗</div>
+                <h3>Caesar Salad</h3>
+                <p class="rating">⭐⭐⭐⭐ (156 reviews)</p>
+                <p class="description">Romaine lettuce with parmesan and croutons</p>
+                <p class="price">$9.99</p>
+                <button class="btn-add" onclick="quickOrder('Caesar Salad', 9.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="salad">
+                <div class="item-image">🥗</div>
+                <h3>Grilled Chicken Salad</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (189 reviews)</p>
+                <p class="description">Mixed greens with grilled chicken and ranch dressing</p>
+                <p class="price">$11.99</p>
+                <button class="btn-add" onclick="quickOrder('Grilled Chicken Salad', 11.99)">Order Now</button>
+            </div>
+
+            <!-- DRINKS & SIDES -->
+            <div class="menu-item" data-category="drink">
+                <div class="item-image">🥤</div>
+                <h3>Cold Beverage</h3>
+                <p class="rating">⭐⭐⭐⭐ (124 reviews)</p>
+                <p class="description">Refreshing cold drinks - Sodas, juices, and more</p>
+                <p class="price">$2.99</p>
+                <button class="btn-add" onclick="quickOrder('Cold Beverage', 2.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="drink">
+                <div class="item-image">🧃</div>
+                <h3>Fresh Juice</h3>
+                <p class="rating">⭐⭐⭐⭐ (145 reviews)</p>
+                <p class="description">Fresh squeezed orange, apple, or mixed fruit juice</p>
+                <p class="price">$3.99</p>
+                <button class="btn-add" onclick="quickOrder('Fresh Juice', 3.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="drink">
+                <div class="item-image">☕</div>
+                <h3>Coffee</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (267 reviews)</p>
+                <p class="description">Hot or iced coffee - Espresso, cappuccino, latte</p>
+                <p class="price">$3.49</p>
+                <button class="btn-add" onclick="quickOrder('Coffee', 3.49)">Order Now</button>
+            </div>
+
+            <!-- DESSERTS -->
+            <div class="menu-item" data-category="dessert">
+                <div class="item-image">🍰</div>
+                <h3>Chocolate Cake</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (312 reviews)</p>
+                <p class="description">Rich chocolate cake with creamy frosting - A customer favorite!</p>
+                <p class="price">$5.99</p>
+                <button class="btn-add" onclick="quickOrder('Chocolate Cake', 5.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="dessert">
+                <div class="item-image">🍪</div>
+                <h3>Cookies</h3>
+                <p class="rating">⭐⭐⭐⭐ (189 reviews)</p>
+                <p class="description">Fresh baked chocolate chip and sugar cookies</p>
+                <p class="price">$4.99</p>
+                <button class="btn-add" onclick="quickOrder('Cookies', 4.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="dessert">
+                <div class="item-image">🍦</div>
+                <h3>Ice Cream</h3>
+                <p class="rating">⭐⭐⭐⭐⭐ (234 reviews)</p>
+                <p class="description">Vanilla, chocolate, or strawberry ice cream</p>
+                <p class="price">$4.49</p>
+                <button class="btn-add" onclick="quickOrder('Ice Cream', 4.49)">Order Now</button>
+            </div>
+
+            <!-- SIDES -->
+            <div class="menu-item" data-category="side">
+                <div class="item-image">🍗</div>
+                <h3>Spicy Wings</h3>
+                <p class="rating">⭐⭐⭐⭐ (267 reviews)</p>
+                <p class="description">10 piece wings with your choice of sauce</p>
+                <p class="price">$9.99</p>
+                <button class="btn-add" onclick="quickOrder('Spicy Wings', 9.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="side">
+                <div class="item-image">🍟</div>
+                <h3>French Fries</h3>
+                <p class="rating">⭐⭐⭐⭐ (201 reviews)</p>
+                <p class="description">Crispy golden fries with your choice of seasoning</p>
+                <p class="price">$3.99</p>
+                <button class="btn-add" onclick="quickOrder('French Fries', 3.99)">Order Now</button>
+            </div>
+
+            <div class="menu-item" data-category="side">
+                <div class="item-image">🧅</div>
+                <h3>Onion Rings</h3>
+                <p class="rating">⭐⭐⭐⭐ (156 reviews)</p>
+                <p class="description">Crispy battered onion rings with dipping sauce</p>
+                <p class="price">$4.99</p>
+                <button class="btn-add" onclick="quickOrder('Onion Rings', 4.99)">Order Now</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Chatbot -->
+<div id="chatbox" class="chatbot">
+    <div class="chatbot-header">
+        <span>💬 Support</span>
+        <div class="chatbot-controls">
+            <button class="chatbot-btn" onclick="minimizeChatbot()" title="Minimize">−</button>
+            <button class="chatbot-btn" onclick="closeChatbot()" title="Close">✕</button>
+        </div>
+    </div>
+    <div id="messages" class="chatbot-messages"></div>
+    <div class="chatbot-input">
+        <input type="text" id="input" placeholder="Ask something..." class="chatbot-field">
+        <button onclick="sendMessage()" class="btn-send">Send</button>
+    </div>
+</div>
+
+<!-- Chatbot Toggle Button (hidden by default) -->
+<button id="chatbotToggle" class="chatbot-toggle" onclick="openChatbot()" title="Open Chat">💬</button>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="logo">🍕 FoodHub</div>
+            <p>Delicious food delivered to your door in 30 minutes. Fresh ingredients, fast delivery, and a menu you'll love.</p>
+            <div class="footer-social">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="YouTube">▶️</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="page2.html">Menu</a></li>
+                <li><a href="page3.html">Orders</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Partners</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Get in Touch</h4>
+            <ul>
+                <li>📍 123 Main St, Downtown</li>
+                <li>☎️ 1-800-FOOD-HUB</li>
+                <li>📧 support@foodhub.com</li>
+                <li>🕒 Daily 10am – 11pm</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 FoodHub. All rights reserved. · Fast Delivery · Quality Food</p>
+    </div>
+</footer>
+
+<script src="chatbot.js"></script>
+<script>
+function minimizeChatbot() {
+    let chatbox = document.getElementById("chatbox");
+    chatbox.classList.add("minimized");
+    document.getElementById("chatbotToggle").classList.add("show");
+}
+
+function closeChatbot() {
+    minimizeChatbot();
+}
+
+function openChatbot() {
+    let chatbox = document.getElementById("chatbox");
+    chatbox.classList.remove("minimized");
+    document.getElementById("chatbotToggle").classList.remove("show");
+    document.getElementById("input").focus();
+}
+
+function filterMenu(category) {
+    // Update active button
+    let buttons = document.querySelectorAll('.btn-category');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // Filter menu items
+    let items = document.querySelectorAll('.menu-item');
+    items.forEach(item => {
+        if (category === 'all') {
+            item.style.display = 'block';
+        } else {
+            if (item.dataset.category === category) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        }
+    });
+    
+    // Smooth scroll to menu
+    document.querySelector('.menu-grid-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function quickOrder(itemName, price) {
+    openChatbot();
+    let input = document.getElementById("input");
+    input.value = "Order " + itemName.toLowerCase();
+    sendMessage();
+}
+</script>
+</body>
+</html>
